@@ -1,26 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
 @import "tailwindcss";
 
+/* ========================================
+   ROOT VARIABLES
+======================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Font Family */
+  --font-primary: 'Plus Jakarta Sans', sans-serif;
+
+  /* Brand Colors */
+  --color-brand-primary: #F74608;
+
+  /* Text Colors */
+  --color-primary-text: #112420;
+  --color-subtext: #7F8482;
+
+  /* Border & Stroke */
+  --color-stroke: #ECECEC;
+
+  /* Surface / Background Colors */
+  --color-white: #FFFFFF;
+  --color-surface: #FAFAFA;        /* app background, hover state */
+  --color-surface-muted: #F5F5F5;  /* tab group, icon badge, kbd */
+
+  /* Status Colors */
+  --color-success: #12B76A;
+  --color-error: #F04438;
+
+  /* Typography Sizes */
+  --font-size-14: 14px;
+  --font-size-16: 16px;
+  --font-size-24: 24px;
+
+  /* Line Heights */
+  --line-height-14: 22.4px;
+  --line-height-16: 25.6px;
+  --line-height-24: 32.4px;
+
+  /* Font Weights */
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ========================================
+   GLOBAL RESET
+   (inside @layer base so Tailwind utilities like p-4 / m-2 still work)
+======================================== */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-primary);
+    color: var(--color-primary-text);
+    font-size: 16px;
+    font-weight: var(--font-regular);
+    line-height: 1.6;
+    background-color: #FFFFFF;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ========================================
+   TYPOGRAPHY
+======================================== */
+
+@layer components {
+  /* H1 - All Leads Title */
+  .text-h1 {
+    font-size: var(--font-size-24);
+    font-weight: var(--font-medium);
+    line-height: var(--line-height-24);
+    color: var(--color-primary-text);
+  }
+
+  /* Body Regular 16 */
+  .text-body-16 {
+    font-size: var(--font-size-16);
+    font-weight: var(--font-regular);
+    line-height: var(--line-height-16);
+    color: var(--color-primary-text);
+  }
+
+  /* Body Medium 24 */
+  .text-body-24 {
+    font-size: var(--font-size-24);
+    font-weight: var(--font-medium);
+    line-height: var(--line-height-24);
+    color: var(--color-primary-text);
+  }
+
+  /* Body Regular 14 */
+  .text-body-14 {
+    font-size: var(--font-size-14);
+    font-weight: var(--font-regular);
+    line-height: var(--line-height-14);
+    color: var(--color-subtext);
+  }
+
+  /* Body Medium 14 */
+  .text-body-medium-14 {
+    font-size: var(--font-size-14);
+    font-weight: var(--font-medium);
+    line-height: var(--line-height-14);
+    color: var(--color-primary-text);
+  }
+}
+
+/* ========================================
+   COMMON UTILITIES
+   (@utility so Tailwind variants work: hover:bg-surface, focus-within:border-brand ...)
+======================================== */
+
+/* Text colors */
+@utility text-primary {
+  color: var(--color-primary-text);
+}
+
+@utility text-subtext {
+  color: var(--color-subtext);
+}
+
+@utility text-brand {
+  color: var(--color-brand-primary);
+}
+
+@utility text-success {
+  color: var(--color-success);
+}
+
+@utility text-error {
+  color: var(--color-error);
+}
+
+/* Background colors */
+@utility bg-brand {
+  background-color: var(--color-brand-primary);
+}
+
+@utility bg-surface {
+  background-color: var(--color-surface);
+}
+
+@utility bg-surface-muted {
+  background-color: var(--color-surface-muted);
+}
+
+@utility bg-stroke {
+  background-color: var(--color-stroke);
+}
+
+/* Border colors */
+@utility border-stroke {
+  border-color: var(--color-stroke);
+}
+
+@utility border-brand {
+  border-color: var(--color-brand-primary);
+}
+
+/* Focus outline */
+@utility outline-brand {
+  outline-color: var(--color-brand-primary);
 }
